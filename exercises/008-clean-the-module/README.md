@@ -16,13 +16,13 @@ Go step by step, and run the program after each one. If something breaks, you kn
 
 1. **What the tool can fix:** the imports. Read what it changed.
 
-2. **What you have to fix:** the long lines, the names and the variable that nobody reads.
+2. **What you have to fix:** the long lines, the names and the variables that nobody reads.
    - `BakingList` will be `baking_list`
    - `Loaves` will be `loaves`
 
 3. **Docstrings** for the functions that don't have one.
 
-4. **Type hints** for the parameters and the results of the three functions. An order is a `dict[str, str | int]`, and the hints are already written in `parse_order`.
+4. **Type hints** for the parameters and the results of the functions that don't have them. An order is a `dict[str, str | int]`, as in `parse_order`, which already has its hints.
 
 5. Check it with the two tools:
 
@@ -56,4 +56,4 @@ Do the same with one of your own programs. This is optional, and nobody evaluate
 1. Create a branch, and save what the program shows now: `uv run main.py > before.txt`
 2. Install the tools with `uv add --dev ruff pyright`, and copy the rules of `ruff.toml` to your project
 3. Make one commit for each type of change, such as `style: split long lines` or `docs: add docstrings to the report module`. Bruno can read a history like that
-4. Compare the result with `git diff --no-index before.txt after.txt`. If it shows nothing, you haven't changed what the program does
+4. Save the new result with `uv run main.py > after.txt`, and compare it with `git diff --no-index before.txt after.txt`. If it shows nothing, you haven't changed what the program does
